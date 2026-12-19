@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aiden Hwang — Engineering Portfolio v1</title>
+  <!-- Initials Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230f172a%22/><text x=%2250%22 y=%2268%22 font-family=%22sans-serif%22 font-size=%2250%22 font-weight=%22bold%22 fill=%22%23f8fafc%22 text-anchor=%22middle%22>AH</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Design Tokens & Color Palette */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fffbeb;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Header Navigation */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-badge {
+      background-color: var(--text);
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Main Container & Section Spacing */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 72px;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--text);
+      color: #ffffff;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--text);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--text);
+      color: #ffffff;
+    }
+
+    /* 01 / Home — About Me */
+    .hero {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-soft);
+      outline: 2px solid var(--border);
+      background-color: #e2e8f0;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .interests-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* 02 / Projects Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.featured-card {
+      border-color: #f59e0b;
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      object-fit: contain;
+      background-color: #f8f9fa;
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-body p {
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    /* Featured Case Study */
+    .case-study-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .case-step {
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+    }
+
+    .case-step.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .case-step p:last-child {
+      margin-bottom: 0;
+    }
+
+    .evidence-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    figure {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      background-color: #f8f9fa;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* 03 / Resume */
+    .resume-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .resume-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .resume-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-list {
+      margin-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .resume-list li {
+      margin-bottom: 0.55rem;
+      font-size: 0.95rem;
+    }
+
+    /* 04 / Goals */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .goal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .goal-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      margin-bottom: 0.65rem;
+    }
+
+    /* Mobile & Tablet Responsiveness */
+    @media (max-width: 768px) {
+      .hero,
+      .case-study-grid,
+      .resume-grid,
+      .goals-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 1.75rem;
+      }
+
+      .profile-photo {
+        width: 160px;
+        height: 160px;
+        margin: 0 auto;
+      }
+
+      .tag-list,
+      .btn-group {
+        justify-content: center;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-badge">POE</span>
+        <span>Aiden Hwang</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#featured-case-study">Case Study</a>
+        <a href="#resume">Resume</a>
+        <a href="#goals">Goals</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 / HOME: ABOUT ME -->
+    <section id="home">
+      <div class="hero">
+        <!-- Profile photo (ensure image_db16aa.jpg is saved in the same folder as index.html) -->
+        <img
+          src="image_db16aa.jpg"
+          onerror="this.onerror=null;this.src='https://placehold.co/400x400/e2e8f0/0f172a?text=Aiden+Hwang+(image_db16aa.jpg)';"
+          alt="Profile photo of Aiden Hwang"
+          class="profile-photo"
+        >
+        <div>
+          <span class="section-label">01 / Home — About Me</span>
+          <h1>Hi, I'm Aiden Hwang.</h1>
+          <p>
+            Hi, I'm Aiden Hwang, a Class of 2028 student in the Engineering Pathway at Amador Valley High School taking Honors Principles of Engineering (HPOE). I'm passionate about aerospace and mechanical engineering.
+          </p>
+          <span class="interests-label">Interests:</span>
+          <div class="tag-list">
+            <span class="tag">Aerospace Engineering</span>
+            <span class="tag">Mechanical Engineering</span>
+          </div>
+          <div class="btn-group">
+            <a href="#featured-case-study" class="btn">Featured Case Study &rarr;</a>
+            <a href="#resume" class="btn btn-outline">Read Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / PROJECTS -->
+    <section id="projects">
+      <span class="section-label">02 / Semester 1 Work</span>
+      <h2>Principles of Engineering (HPOE) Projects</h2>
+      <p>Every project built this semester—highlighting the problem solved, measurable results, and technical skills practiced.</p>
+
+      <div class="project-grid">
+        <!-- Project Card 1 (Featured) -->
+        <article class="card featured-card">
+          <!-- Ensure image_82d8be.jpg is saved in the same folder as index.html -->
+          <img
+            src="image_82d8be.jpg"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/fef3c7/92400e?text=Tractor+Challenge+(image_82d8be.jpg)';"
+            alt="Tractor Challenge VEX metal chassis with chain-driven wheels, rubber-band suspension linkage, and controller on a wooden workbench"
+          >
+          <div class="card-body">
+            <span class="card-badge">Featured Case Study</span>
+            <h3>Tractor Challenge</h3>
+            <p>For the off-roading challenge, our team engineered a custom suspension system using rubber-band linkage and chain-driven wheels to absorb bumps and maintain traction across uneven terrain.</p>
+            <div class="tag-list">
+              <span class="tag">Suspension Design</span>
+              <span class="tag">Gear Ratios</span>
+              <span class="tag">VEX Robotics</span>
+            </div>
+            <a href="#featured-case-study" class="btn" style="margin-top: 0.5rem;">Read Case Study &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article class="card">
+          <!-- Ensure image_dbd461.jpg is saved in the same folder as index.html -->
+          <img
+            src="image_dbd461.jpg"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/e2e8f0/0f172a?text=Clorox+Challenge+(image_dbd461.jpg)';"
+            alt="Clorox Disinfecting Spray bottle for the Clorox Engineering Challenge"
+          >
+          <p style="font-size: 0.8rem; color: #475569; text-align: center; padding: 0.4rem 0.75rem 0; margin: 0;">Clorox Disinfecting Spray reference for the Clorox Engineering Challenge.</p>
+          <div class="card-body">
+            <h3>Clorox Engineering Challenge</h3>
+            <p>Our team designed a mechanism that automatically puts the cap on a Clorox bottle with very little effort and consistent alignment, reducing repetitive hand strain during assembly.</p>
+            <div class="tag-list">
+              <span class="tag">Computer-Aided Design (CAD)</span>
+              <span class="tag">Fabrication</span>
+              <span class="tag">Stress Analysis</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article class="card">
+          <!-- Ensure image_dc87c9.jpg is saved in the same folder as index.html -->
+          <img
+            src="image_dc87c9.jpg"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x400/e2e8f0/0f172a?text=Silly+Walks+(image_dc87c9.jpg)';"
+            alt="Pangolin inspiration for the Silly Walks project"
+          >
+          <p style="font-size: 0.8rem; color: #475569; text-align: center; padding: 0.4rem 0.75rem 0; margin: 0;">Pangolin walking motion inspiration for the Silly Walks project.</p>
+          <div class="card-body">
+            <h3>Silly Walks</h3>
+            <p>Our team used gears to drive articulated legs so the animal could walk and move forward without wheels, translating rotational input into a stepping motion.</p>
+            <div class="tag-list">
+              <span class="tag">Computer-Aided Design (CAD)</span>
+              <span class="tag">Fabrication</span>
+              <span class="tag">Stress Analysis</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURED CASE STUDY -->
+    <section id="featured-case-study">
+      <span class="section-label">Featured Case Study (8 / 20 Points)</span>
+      <h2>Tractor Challenge: In-Depth Breakdown</h2>
+      <p>A complete engineering story covering the design challenge, core principles, real test evidence, and lessons learned.</p>
+
+      <div class="case-study-box">
+        <div class="case-study-grid">
+          <!-- 1. Challenge and My Role -->
+          <div class="case-step">
+            <h3>1. Challenge &amp; My Role</h3>
+            <p><strong>The Problem &amp; Constraints:</strong> Make a car using gear ratios that can successfully navigate through an obstacle course.</p>
+            <p><strong>What I Personally Owned:</strong> I designed the gear ratios and improved the suspension system to make the car more reliable and durable.</p>
+          </div>
+
+          <!-- 2. Engineering Concepts -->
+          <div class="case-step">
+            <h3>2. Engineering Concepts</h3>
+            <p>We used gear ratios to prioritize speed across the course, while relying on our suspension system to absorb bumps, maintain traction, and keep the car stable and on track.</p>
+          </div>
+
+          <!-- 3. Evidence and Results -->
+          <div class="case-step full-width">
+            <h3>3. Evidence &amp; Results</h3>
+            <p>The final build below shows the result of our gear ratio and suspension improvements for the off-road obstacle course.</p>
+            <div class="evidence-gallery">
+              <figure>
+                <!-- Final result photo (ensure image_bbd72a.jpg is in your portfolio folder) -->
+                <img
+                  src="image_bbd72a.jpg"
+                  onerror="this.onerror=null;this.src='https://placehold.co/500x340/e2e8f0/0f172a?text=Final+Result+(image_bbd72a.jpg)';"
+                  alt="Top-down view of the final Tractor Challenge VEX vehicle showing the improved yellow and red rubber band suspension, dual-motor gear train, chain-driven wheels, and VEX brain"
+                >
+                <figcaption>Fig 1. Final Tractor Challenge build after gear ratio and suspension improvements.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- 4. Skills Built -->
+          <div class="case-step">
+            <h3>4. Skills I Built</h3>
+            <p>I gained a better understanding of how VEX electronics work, including wiring and integrating the brain, motors, and drivetrain components into a functional build.</p>
+          </div>
+
+          <!-- 5. Impact and Next Time -->
+          <div class="case-step">
+            <h3>5. Impact &amp; Next Time</h3>
+            <p>Next time, I would make the vehicle lighter and reinforce the axles so they do not bend under load, which would prevent the car from veering or turning as much off course.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / RESUME -->
+    <section id="resume">
+      <span class="section-label">03 / Qualifications</span>
+      <h2>Resume</h2>
+
+      <div class="resume-box">
+        <div class="resume-header">
+          <div>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.25rem;">Aiden Hwang</h3>
+          </div>
+          <a
+            href="aiden_hwang_resume.pdf"
+            download="aiden_hwang_resume.pdf"
+            class="btn btn-outline"
+            aria-label="Download Aiden Hwang Resume as Printable PDF"
+          >
+            Download Printable PDF
+          </a>
+        </div>
+
+        <div class="resume-grid">
+          <div>
+            <div class="resume-block">
+              <h4>Education &amp; Coursework</h4>
+              <ul class="resume-list">
+                <li><strong>Amador Valley High School</strong> — Class of 2028</li>
+                <li><strong>Engineering Pathway:</strong> Honors Principles of Engineering (HPOE) and Introduction to Engineering Design (IED)</li>
+                <li><strong>Relevant Math &amp; Science:</strong> AP Physics C, AP Calculus BC</li>
+              </ul>
+            </div>
+
+            <div class="resume-block">
+              <h4>Technical &amp; Engineering Skills</h4>
+              <ul class="resume-list">
+                <li><strong>Design &amp; Software:</strong> Computer-Aided Design (CAD), spreadsheets &amp; data graphing, HTML/CSS</li>
+                <li><strong>Fabrication &amp; Hardware:</strong> VEX robotics systems, workshop tools, rapid prototyping, basic circuitry</li>
+                <li><strong>Teamwork &amp; Collaboration:</strong> Collaborating with teammates to divide roles across drivetrain design, suspension prototyping, testing, and troubleshooting during semester engineering challenges</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / GOALS -->
+    <section id="goals">
+      <span class="section-label">04 / Looking Ahead</span>
+      <h2>Engineering Goals</h2>
+
+      <div class="goals-grid">
+        <div class="goal-card">
+          <h3>Fields, Careers &amp; Paths I'm Curious About</h3>
+          <p>I am most interested in aerospace and mechanical engineering, particularly how structural design, propulsion, and motion systems come together to build reliable machines and flight vehicles. Long-term, I want to pursue a degree in aerospace or mechanical engineering and explore careers in aircraft design, spacecraft systems, or robotics.</p>
+        </div>
+
+        <div class="goal-card">
+          <h3>One Thing I Will Add by May (Version 2)</h3>
+          <p>By May, I plan to build deeper hands-on experience in aerospace engineering—whether through a flight-focused project, aerodynamics testing, or structural CAD modeling—and document the process and results in my portfolio.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
